@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Weather App</h2>
+
+        <div class="card">
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="city"
+                    class="search"
+                    placeholder="Enter city name">
+
+                <button type="button" class="button">
+                    <img src="weather images.png" alt="Search">
+                </button>
+            </div>
+
+            <div class="weather">
+                <img src="data:image/webp;base64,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" alt="Rain" class="weather-icon">
+
+                <h3 class="temp"></h3>
+                <h4 class="city"></h4>
+
+                <div class="details">
+
+                    <div class="col">
+                        <img src="https://www.bing.com/th/id/OIP.UqLheygm44BMDQos-RQSxwHaHa?w=193&h=193&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=ImgAns&rm=2" alt="Humidity" class="detail-icon">
+                        <div>
+                            <p class="humidity"> </p>
+                            <p >Humidity</p>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <img src="https://th.bing.com/th/id/OIP.BW3mgOnghHrcxQ7XtKfZ4AHaHa?w=178&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Wind Speed" class="detail-icon">
+                        <div>
+                            <p class="wind-speed"></p>
+                            <p >Wind Speed</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

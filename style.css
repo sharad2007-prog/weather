@@ -1,0 +1,125 @@
+/* Body */
+body{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: #222;
+}
+
+/* Container */
+.container{
+    text-align: center;
+}
+
+/* Heading */
+h2{
+    color: white;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+/* Card */
+.card{
+    width: 350px;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    color: white;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* Search Bar */
+.search-box{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.search{
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    border-radius: 30px;
+    font-size: 16px;
+}
+
+.button{
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button img{
+    width: 20px;
+    height: 20px;
+}
+
+/* Weather Section */
+.weather{
+    margin-top: 30px;
+}
+
+.weather-icon{
+    width: 120px;
+    height: 120px;
+    margin-bottom: 10px;
+}
+
+.temp{
+    font-size: 52px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.city{
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* Details Section */
+.details{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.col{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.detail-icon{
+    width: 45px;
+    height: 45px;
+    margin-bottom: 10px;
+}
+
+.col h4{
+    margin: 0;
+    font-size: 20px;
+}
+
+.col p{
+    margin: 5px 0 0;
+    font-size: 15px;
+}
+.col p{
+    margin: 5px 0 0;
+    height: 15px;
+    font-size: 15px;
+}
