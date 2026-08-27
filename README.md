@@ -4,6 +4,9 @@ A simple and responsive weather application built using **HTML, CSS, and JavaScr
 
 The application uses the **OpenWeatherMap API** to fetch real-time weather information based on the city entered by the user.
 
+# **Live Demo**
+> https://weather-app-ten-pi-53.vercel.app/
+
 ## ✨ Features
 
 - 🔍 Search weather by city name
