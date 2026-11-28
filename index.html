@@ -3,58 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App</title>
+    <meta name="theme-color" content="#0b1220">
+    <meta name="description" content="A clean weather dashboard with live conditions for cities around the world.">
+    <title>Atmos — Weather Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Atmos home">
+                <span class="brand-mark" aria-hidden="true">✳</span>
+                <span>atmos<span class="brand-dot">.</span></span>
+            </a>
+            <span class="topbar-label"><span class="live-dot"></span> LIVE WEATHER</span>
+        </header>
 
-    <div class="container">
-        <h2>Weather App</h2>
+        <section class="intro">
+            <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+            <h1>Find your <span>forecast.</span></h1>
+            <p class="intro-copy">A little clarity for wherever you're headed.</p>
+        </section>
 
-        <div class="card">
+        <section class="search-panel" aria-label="Search weather by city">
+            <span class="search-symbol" aria-hidden="true">⌕</span>
+            <input type="text" id="city" class="search" placeholder="Search a city..." autocomplete="off" aria-label="City name">
+            <button type="button" class="button">Search <span aria-hidden="true">→</span></button>
+        </section>
+        <p class="error-message" role="alert" hidden></p>
 
-            <div class="search-box">
-                <input
-                    type="text"
-                    id="city"
-                    class="search"
-                    placeholder="Enter city name">
-
-                <button type="button" class="button">
-                    <img src="weather images.png" alt="Search">
-                </button>
-            </div>
-
-            <div class="weather">
-                <img src="data:image/webp;base64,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" alt="Rain" class="weather-icon">
-
-                <h3 class="temp"></h3>
-                <h4 class="city"></h4>
-
-                <div class="details">
-
-                    <div class="col">
-                        <img src="https://www.bing.com/th/id/OIP.UqLheygm44BMDQos-RQSxwHaHa?w=193&h=193&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=ImgAns&rm=2" alt="Humidity" class="detail-icon">
-                        <div>
-                            <p class="humidity"> </p>
-                            <p >Humidity</p>
-                        </div>
+        <section class="weather" hidden aria-live="polite">
+            <div class="current-card">
+                <div class="current-top">
+                    <div>
+                        <p class="eyebrow">CURRENT WEATHER</p>
+                        <h2 class="city">—</h2>
+                        <p class="condition">Weather conditions</p>
                     </div>
-
-                    <div class="col">
-                        <img src="https://th.bing.com/th/id/OIP.BW3mgOnghHrcxQ7XtKfZ4AHaHa?w=178&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Wind Speed" class="detail-icon">
-                        <div>
-                            <p class="wind-speed"></p>
-                            <p >Wind Speed</p>
-                        </div>
+                    <img class="weather-icon" src="" alt="Current weather condition">
+                </div>
+                <div class="temperature-row">
+                    <p class="temp">--°</p>
+                    <div class="temperature-note">
+                        <span>Feels like</span>
+                        <strong class="feels-like">--°C</strong>
                     </div>
-
+                </div>
+                <div class="current-footer">
+                    <span class="weather-date">Live conditions</span>
+                    <span class="units-label">TEMPERATURE <b>°C</b></span>
                 </div>
             </div>
 
-        </div>
-    </div>
+            <div class="details-heading">
+                <div>
+                    <p class="eyebrow">THE DETAILS</p>
+                    <h3>Today's highlights</h3>
+                </div>
+            </div>
+            <div class="details-grid">
+                <article class="detail-card">
+                    <div class="detail-label"><span class="detail-icon">◉</span> HUMIDITY</div>
+                    <p class="humidity detail-value">--<small>%</small></p>
+                    <p class="detail-caption">Relative humidity</p>
+                </article>
+                <article class="detail-card">
+                    <div class="detail-label"><span class="detail-icon">↗</span> WIND SPEED</div>
+                    <p class="wind-speed detail-value">--<small> m/s</small></p>
+                    <p class="detail-caption">At ground level</p>
+                </article>
+                <article class="detail-card">
+                    <div class="detail-label"><span class="detail-icon">⌁</span> PRESSURE</div>
+                    <p class="pressure detail-value">--<small> hPa</small></p>
+                    <p class="detail-caption">Atmospheric pressure</p>
+                </article>
+                <article class="detail-card">
+                    <div class="detail-label"><span class="detail-icon">☼</span> SUNRISE</div>
+                    <p class="sunrise detail-value time-value">--:--</p>
+                    <p class="detail-caption">Local time</p>
+                </article>
+                <article class="detail-card">
+                    <div class="detail-label"><span class="detail-icon">☾</span> SUNSET</div>
+                    <p class="sunset detail-value time-value">--:--</p>
+                    <p class="detail-caption">Local time</p>
+                </article>
+            </div>
+        </section>
 
+        <footer class="footer">
+            <span>Made for curious weather watchers.</span>
+            <span>Powered by OpenWeatherMap</span>
+        </footer>
+    </main>
     <script src="script.js"></script>
 </body>
 </html>
