@@ -1,10 +1,45 @@
-// /api/weather.js (Runs securely on Vercel's servers)
+// Vercel serverless function: /api/weather
 export default async function handler(req, res) {
-    const { city } = req.query;
-    const SECRET_KEY = process.env.API_KEY; // Hidden safely on the server
-    
-    const response = await fetch(`https://openweathermap.org{city}&appid=${"SECRET_KEY"}`);
-    const data = await response.json();
-    
-    return res.status(200).json(data);
+    if (req.method !== "GET") {
+        res.setHeader("Allow", "GET");
+        return res.status(405).json({ message: "Method not allowed." });
+    }
+
+    const city = typeof req.query.city === "string" ? req.query.city.trim() : "";
+    if (!city) {
+        return res.status(400).json({ message: "Please provide a city name." });
+    }
+
+    const apiKey = process.env.API_KEY;
+    if (!apiKey) {
+        console.error("Missing API_KEY environment variable.");
+        return res.status(500).json({ message: "Weather service is not configured yet." });
+    }
+
+    try {
+        const params = new URLSearchParams({
+            q: city,
+            units: "metric",
+            appid: apiKey,
+        });
+
+        const weatherResponse = await fetch(
+            `https://api.openweathermap.org/data/2.5/weather?${params.toString()}`
+        );
+        const data = await weatherResponse.json();
+
+        if (!weatherResponse.ok) {
+            const status = weatherResponse.status === 404 ? 404 : 502;
+            return res.status(status).json({
+                message: weatherResponse.status === 404
+                    ? "City not found. Check the spelling and try again."
+                    : "Weather provider could not complete the request.",
+            });
+        }
+
+        return res.status(200).json(data);
+    } catch (error) {
+        console.error("Weather API request failed:", error);
+        return res.status(502).json({ message: "Unable to reach the weather service." });
+    }
 }
