@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b1220">
-    <meta name="description" content="A clean weather dashboard with live conditions for cities around the world.">
+    <meta name="description" content="A clean weather dashboard with live conditions and a five-day forecast for cities around the world.">
     <title>Atmos — Weather Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +90,18 @@
                     <p class="detail-caption">Local time</p>
                 </article>
             </div>
+
+            <section class="forecast-section" aria-labelledby="forecast-title">
+                <div class="forecast-heading">
+                    <div>
+                        <p class="eyebrow">PLAN AHEAD</p>
+                        <h3 id="forecast-title">5-day forecast</h3>
+                    </div>
+                    <span class="forecast-unit">°C</span>
+                </div>
+                <p class="forecast-message" role="status">Search for a city to see its forecast.</p>
+                <div class="forecast-grid"></div>
+            </section>
         </section>
 
         <footer class="footer">
